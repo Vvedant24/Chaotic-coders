@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Faculty Attendance Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="analytics.css" />
+</head>
+<body>
+    <button class="back-btn" onclick="goBack()">
+      ← Back to Dashboard
+    </button>
+
+
+  <!-- Session Indicator -->
+  <div class="card">
+    <h2>Current Session</h2>
+    <p>Session ID: <b>CS101</b> | Subject: <b>DBMS</b></p>
+    <span class="badge green">ACTIVE</span>
+  </div>
+
+  <br>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-4">
+    <div class="card"><h3>Total Students</h3><b>60</b></div>
+    <div class="card"><h3>Present Today</h3><b>48</b></div>
+    <div class="card"><h3>Absent Today</h3><b>12</b></div>
+    <div class="card"><h3>Attendance %</h3><b>80%</b></div>
+  </div>
+
+  <br>
+
+  <!-- Analytics + Student Table -->
+  <div class="grid grid-2">
+
+    <!-- Pie Chart -->
+    <div class="card">
+      <h3>Present vs Absent</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- Student Attendance Table -->
+    <div class="card">
+      <h3>Student Attendance</h3>
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Roll</th>
+          <th>Total</th>
+          <th>Attended</th>
+          <th>%</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Student A</td>
+          <td>IT01</td>
+          <td>40</td>
+          <td>36</td>
+          <td>90%</td>
+          <td><span class="badge green">Safe</span></td>
+        </tr>
+        <tr>
+          <td>Student B</td>
+          <td>IT02</td>
+          <td>40</td>
+          <td>33</td>
+          <td>82%</td>
+          <td><span class="badge green">Safe</span></td>
+        </tr>
+        <tr>
+          <td>Student C</td>
+          <td>IT03</td>
+          <td>40</td>
+          <td>27</td>
+          <td>68%</td>
+          <td><span class="badge red">Low Attendance</span></td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+
+  <br>
+
+  <!-- AI Insights -->
+  <div class="card">
+    <h3>AI Insights</h3>
+    <p>
+      Student C is below 75% attendance.  
+      Consider early intervention to prevent shortage.
+    </p>
+  </div>
+
+  <!-- External JS -->
+  <script src="analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance</title>
+  <link rel="stylesheet" href="studentstyle.css">
+</head>
+<body>
+
+<div id="step-request" class="glass-card">
+  <h2>Generate OTP</h2>
+  <p id="displayUser"></p>
+  <button type="button" onclick="generateOTP()">Generate OTP</button>
+</div>
+
+<div id="step-verify" class="glass-card hidden">
+  <h2>Enter OTP</h2>
+  <input id="otpInput" placeholder="OTP">
+  <button type="button" onclick="verifyOTP()">Verify</button>
+</div>
+
+<div id="step-success" class="glass-card hidden">
+  <h2 style="color:#00ff80;">✅ Attendance Marked</h2>
+  <button type="button" onclick="location.href='scan.html'">Scan Again</button>
+</div>
+
+<script src="logic.js"></script>
+<script>
+  document.getElementById("displayUser").innerText =
+    "User: " + localStorage.getItem("user");
+</script>
+
+</body>
+</html>

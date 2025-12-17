@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scan QR</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <link rel="stylesheet" href="studentstyle.css">
+</head>
+<body>
+
+<div class="glass-card">
+  <h2>📷 Scan Faculty QR</h2>
+  <div id="reader"></div>
+  <p id="status">Point camera at QR</p>
+</div>
+
+<script>
+function onScanSuccess(text) {
+  window.location.href = "login.html?sessionId=" + text;
+}
+
+new Html5QrcodeScanner(
+  "reader",
+  {
+    fps: 10,
+    qrbox: { width: 150, height: 150 }   // ✅ SMALL BOX
+  }
+).render(onScanSuccess);
+
+</script>
+
+</body>
+</html>

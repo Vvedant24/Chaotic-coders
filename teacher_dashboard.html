@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teacher Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- QR Code -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="teacher_dashboard.css" />
+</head>
+<body>
+
+  <header class="header">
+    <h1>Faculty Attendance Dashboard</h1>
+    <p>QR Based • Time Bound • AI Assisted</p>
+  </header>
+
+  <main class="container">
+
+    <!-- CONTROL CARD -->
+    <div class="card">
+      <div class="status">
+        <span id="statusDot" class="dot"></span>
+        <span id="statusText">Inactive</span>
+      </div>
+
+      <div id="timer" class="timer">10:00</div>
+
+      <div class="buttons">
+        <button id="startBtn" class="btn start">Start Attendance</button>
+        <button id="stopBtn" class="btn stop">Stop</button>
+        <button id="analyticsBtn" class="btn analytics">Show Analytics</button>
+      </div>
+    </div>
+
+    <!-- QR CARD -->
+    <div class="card">
+      <h3>Scan QR Code</h3>
+      <div id="qrcode" class="qr-box"></div>
+      <p class="note">QR expires automatically after 10 minutes</p>
+    </div>
+
+  </main>
+
+  <!-- ANALYTICS MODAL -->
+  <div id="analyticsModal" class="modal hidden">
+    <div class="modal-content">
+
+      <h2>AI-Powered Attendance Summary</h2>
+
+      <p><b>Session ID:</b> <span id="aSessionId">-</span></p>
+      <p><b>Total Attendance Records:</b> <span id="aCount">0</span></p>
+      <p><b>Status:</b> <span id="aStatus">-</span></p>
+
+      <hr />
+
+      <pre id="analysisBox" class="analysis-box">
+Generating attendance insights...
+      </pre>
+
+      <div class="modal-actions">
+        <button id="openDetailedAnalytics" class="btn analytics">
+          View Detailed Analytics
+        </button>
+        <button id="closeAnalytics" class="btn stop">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script type="module" src="teacher_dashboard.js"></script>
+</body>
+</html>
